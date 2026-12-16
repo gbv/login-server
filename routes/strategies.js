@@ -8,8 +8,8 @@ import { strategies } from "../strategies/index.js"
 
 import _ from "lodash"
 import passport from "passport"
-import expressRateLimit from "express-rate-limit"
-const apiLimiter = expressRateLimit(config.rateLimitOptions)
+import { rateLimit } from "express-rate-limit"
+const apiLimiter = rateLimit(config.rateLimitOptions)
 
 
 export default app => {

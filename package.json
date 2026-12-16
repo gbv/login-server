@@ -14,8 +14,10 @@
   "main": "server.js",
   "scripts": {
     "test": "NODE_ENV=test mocha --exit --timeout 10000 --slow 2000",
+    "coverage": "NODE_ENV=test c8 --reporter=text --skip-full mocha --exit --timeout 60000 --slow 2000",
     "lint": "eslint",
     "fix": "eslint --fix",
+    "loc": "cloc $(git ls-files)",
     "start": "nodemon server.js",
     "mongodb": "node ./bin/mongodb.js",
     "lint-staged": "lint-staged",
@@ -49,7 +51,7 @@
     "body-parser": "^2.2.2",
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",
-    "dotenv": "^17.4.2",
+    "dotenv": "^18.0.10",
     "ejs": "^5.0.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.4.1",
@@ -77,13 +79,14 @@
     "should-send-same-site-none": "^2.0.5"
   },
   "devDependencies": {
+    "c8": "^12.0.0",
     "chai": "^6.2.2",
     "eslint": "^10.2.1",
     "eslint-config-gbv": "~2.7",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
-    "mocha": "^11.0.1",
-    "mongodb-memory-server": "^11.0.1",
+    "mocha": "^12.0.3",
+    "mongodb-memory-server": "^12.0.0",
     "superagent": "^10.1.1",
     "supertest": "^7.0.0",
     "yesno": "^0.4.0"
