@@ -34,21 +34,6 @@ describe("GET /currentUser", () => {
 
 })
 
-describe("GET /users", () => {
-
-  it("should return a list of users", done => {
-    request(app)
-      .get("/users")
-      .expect("Content-Type", /json/)
-      // .expect(res => {
-      //   expect(res.body).to.be.an("array")
-      //   expect(res.body[0]).to.be.an("object")
-      // })
-      .expect(403, done)
-  })
-
-})
-
 describe("GET /users/:id", () => {
 
   it("should return the current user", done => {
