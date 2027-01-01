@@ -206,6 +206,7 @@ Identity providers are listed in `providers.json`. An example:
 Each provider must reference its type with field `strategy` (see [technical background of strategies](#strategies)). The following strategies are supported:
 
 - GitHub (via [passport-github](http://www.passportjs.org/packages/passport-github/))
+- AnyOAuth (via [passport-oauth2](https://www.passportjs.org/packages/passport-oauth2/), OAuth 2.0 with PKCE S256)
 - ORCID (via [passport-orcid](http://www.passportjs.org/packages/passport-orcid/))
 - MediaWiki (via [passport-mediawiki-oauth](http://www.passportjs.org/packages/passport-mediawiki-oauth/)), see [notes](#notes-on-mediawiki-providers)
 - LDAP (via [passport-ldapauth](http://www.passportjs.org/packages/passport-ldapauth/)), see [notes](#notes-on-ldap-providers)
@@ -238,6 +239,16 @@ The following is an example `providers.json` that shows how to configure each of
     "options": {
       "clientID": "abcdef1234567890",
       "clientSecret": "abcdef1234567890abcdef1234567890"
+    }
+  },
+  {
+    "id": "anyoauth",
+    "strategy": "anyoauth",
+    "name": "AnyOAuth",
+    "options": {
+      "clientID": "anyoauth-client-id",
+      "clientSecret": "anyoauth-client-secret",
+      "provider": "google"
     }
   },
   {
@@ -323,6 +334,16 @@ The following is an example `providers.json` that shows how to configure each of
 To configure local providers, please use the provided script under `bin/manage-local.js`. It will allow you to create/delete local providers, and create/delete users for local providers.
 
 You can adjust the path to the `providers.json` file with `PROVIDERS_PATH` in `.env`.
+
+### Notes on AnyOAuth providers
+
+AnyOAuth is an OAuth 2.0 broker for Google, GitHub and passwordless email. The `anyoauth` strategy uses `passport-oauth2` with PKCE (S256) and requests scope `profile` from:
+
+- authorize: `https://api.anyoauth.com/authorize`
+- token: `https://api.anyoauth.com/v1/token`
+- profile: `https://api.anyoauth.com/v1/profile`
+
+Options: `clientID`, `clientSecret`, optional `provider` (`google` default, `github` or `email`), and optional `authorizationURL`, `tokenURL`, `userProfileURL`, `scope` overrides. The callback URL is `<baseUrl>login/anyoauth/return` (or `<baseUrl>login/<id>/return` if you use a different provider `id`). Add `static/anyoauth.svg` or an `image` field for the login button icon.
 
 ### Notes on MediaWiki providers
 

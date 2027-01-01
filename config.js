@@ -242,6 +242,9 @@ if (env != "test") {
         case "orcid":
           provider.url = "https://orcid.org"
           break
+        case "anyoauth":
+          provider.url = "https://anyoauth.com"
+          break
         case "mediawiki":
           provider.url = "https://www.mediawiki.org/wiki/MediaWiki"
           break
